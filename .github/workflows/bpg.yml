@@ -5,7 +5,7 @@ on:
 
 jobs:
   bpg:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
 
     steps:
       - uses: actions/checkout@v3
@@ -17,11 +17,14 @@ jobs:
   
       - name: Login
         run : |
-          docker login --username b3h1m0th --password ${{ secrets.GHCR }} ghcr.io
+          docker login --username b3h1m0th --password ${{ secrets.GHCR2 }} ghcr.io
           
       - name: ls commit and tag the image
         run : |
           docker images
-          docker tag rem1x:deb ghcr.io/b3h1m0th/temp:ub
-          docker images
-      
+          docker tag rem1x:deb ghcr.io/b3h1m0th/baseimg:kali
+          
+      - name: Push the image
+        run : |
+          docker push ghcr.io/b3h1m0th/baseimg:kali
+          
