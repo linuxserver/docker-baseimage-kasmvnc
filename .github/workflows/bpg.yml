@@ -1,0 +1,27 @@
+name: build and push to ghcr
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bpg:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Build the image
+        run : |
+          docker build -f Dockerfile -t rem1x:deb .
+          docker images
+  
+      - name: Login
+        run : |
+          docker login --username b3h1m0th --password ${{ secrets.GHCR }} ghcr.io
+          
+      - name: ls commit and tag the image
+        run : |
+          docker images
+          docker tag rem1x:deb ghcr.io/b3h1m0th/temp:ub
+          docker images
+      
