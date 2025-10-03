@@ -1,4 +1,4 @@
-name: build and push to ghcr
+name: build and push k411
 
 on:
   workflow_dispatch:
